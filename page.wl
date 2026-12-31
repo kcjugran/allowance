@@ -1,6 +1,6 @@
 WL1
-29979069
-MEUCIQDW4ljbhyXRlZdsngC3yqod02rCjtIR5NYM6rYjPMyyrwIgOO8cPsf/L8LXdiExJkVXp3qgV0MXOoVYiBJVzF5BEjM=
+29979071
+MEYCIQCOzZZecVOl5Qs4r1RA2FMl++931UVck60lAK9/ErVjzwIhAOT0/l7ArSDFZiqhLXOTAmcC0RazZ3iXPivIOUfyTI4z
 <!DOCTYPE html>
 <html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; form-action 'none'; base-uri 'none'"><meta charset="utf-8">
 <title>Daily allowance</title>
@@ -177,7 +177,7 @@ label{display:block;font-size:14px;font-weight:500}label input,label select{marg
 <form id="move" class="row" style="margin-top:10px" novalidate><input id="mv" type="number" inputmode="decimal" min="0" step="any" placeholder="₹" aria-label="Amount to move" style="width:110px"><button>Use buffer</button><button type="button" id="putBack">Put back</button></form>
 <p class="err" id="mvErr" role="alert"></p>
 <div class="row" style="margin-top:18px"><button id="fresh">Start a new month</button><label for="pick" id="pickL" hidden>Show plan<select id="pick"></select></label></div>
-<section id="bk"><h2 style="margin:28px 0 6px">Backup</h2><p>Your record is only on this phone. Save a copy somewhere else, like Drive.</p><div class="row" style="margin-top:12px"><button type="button" id="bkSave" class="main">Save a backup</button><button type="button" id="bkLoad">Restore</button></div><p id="bkMsg" role="status" style="margin-top:8px"></p><p style="margin-top:8px;font-size:13px">App version 01 Jan 2027, 00:39. Updates itself when online.</p><input id="bkFile" type="file" hidden></section>
+<section id="bk"><h2 style="margin:28px 0 6px">Backup</h2><p>Your record is only on this phone. Save a copy somewhere else, like Drive.</p><div class="row" style="margin-top:12px"><button type="button" id="bkSave" class="main">Save a backup</button><button type="button" id="bkLoad">Restore</button></div><p id="bkMsg" role="status" style="margin-top:8px"></p><p style="margin-top:8px;font-size:13px">App version 01 Jan 2027, 00:41. Updates itself when online.</p><input id="bkFile" type="file" hidden></section>
 </dialog>
 <dialog id="daysheet" class="sheet full" aria-labelledby="dayT"><div class="head bar2"><button type="button" class="back">← Back</button><h2 id="dayT" style="margin:0">Today's money</h2></div>
 <div class="figs"><div><span>For today</span><b class="num" id="dHad"></b></div><div><span>Spent</span><b class="num" id="dSpent"></b></div><div id="dLeftW"><span id="dLeftT">Left</span><b class="num" id="dLeft"></b></div></div>
@@ -323,7 +323,7 @@ function render(){
   const c=cycle(),list=mine(),now=today(),o=calc(c,list,now,added());
   drawBattery(o,c);const k=drawStreak(c,o,list);
   $('leftNote').textContent=o.phase=='before'?`${rs(o.daily)} a day for ${plural(o.days)}, until ${nice(c.end)}`:o.phase=='after'?`${rs(o.remaining)}, not counting the buffer`:o.over>.004?`${rs(o.over)} over today's ${rs(o.daily)}: ${[o.fromReserve>.004?rs(o.fromReserve)+' from your reserve':'',o.fromMain>.004?rs(o.fromMain)+(o.fromBuffer>.5?` from your main money and buffer (${rs(o.fromBuffer)} is buffer)`:' from your main money'):''].filter(Boolean).join(' and ')}.`:`${rs(o.left)} left of ${rs(o.daily)}. Whatever is left moves to your reserve tonight.`;
-  drawBadge(o);$('mleft').hidden=o.phase=='after';$('mdays').textContent=o.broke>99?'99+':o.broke;$('mdaysT').textContent=o.broke==1?'day till broke':'days till broke';$('days').textContent=o.daysLeft;$('daysT').textContent=o.daysLeft==1?'day left':'days left';
+  drawBadge(o);$('mleft').hidden=o.phase=='after'||o.reserve>=-.5;$('mdays').textContent=o.broke>99?'99+':o.broke;$('mdaysT').textContent=o.broke==1?'day till broke':'days till broke';$('days').textContent=o.daysLeft;$('daysT').textContent=o.daysLeft==1?'day left':'days left';
   $('alarm').hidden=o.bufUsed<.5;$('alarmN').textContent=`Buffer in use: ${rs(o.bufUsed)}`;$('alarmT').textContent=o.bufNow>0?`${rs(o.bufNow)} of your emergency money is left`:'Your emergency money is gone';$('bufN').textContent=rs(Math.max(0,o.bufNow));
   drawSea(o,c);
   const by={};for(const s of list)by[s.date]=(by[s.date]||0)+s.amt;
