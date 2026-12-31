@@ -1,6 +1,6 @@
 WL1
-29978628
-MEYCIQDnhpWWPnsTODqrO76iQvR/d0r4Lajt7VBSc0kZq1Qu9QIhAKCG8l7d15kd5wHvBkYtuKV7zj/vWcgEgz0eBIW2ejWu
+29978913
+MEYCIQCg+9df2yL93Ihe6nlzmBu60fCIegIDYtO6E+ZM0D/rFgIhAIaWzOGEoMyJNa8gfDM4DEofFJ1ETEji+YsmwNcpP7O9
 <!DOCTYPE html>
 <html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; form-action 'none'; base-uri 'none'"><meta charset="utf-8">
 <title>Daily allowance</title>
@@ -175,7 +175,7 @@ label{display:block;font-size:14px;font-weight:500}label input,label select{marg
 <form id="move" class="row" style="margin-top:10px" novalidate><input id="mv" type="number" inputmode="decimal" min="0" step="any" placeholder="₹" aria-label="Amount to move" style="width:110px"><button>Use buffer</button><button type="button" id="putBack">Put back</button></form>
 <p class="err" id="mvErr" role="alert"></p>
 <div class="row" style="margin-top:18px"><button id="fresh">Start a new month</button><label for="pick" id="pickL" hidden>Show plan<select id="pick"></select></label></div>
-<section id="bk"><h2 style="margin:28px 0 6px">Backup</h2><p>Your record is only on this phone. Save a copy somewhere else, like Drive.</p><div class="row" style="margin-top:12px"><button type="button" id="bkSave" class="main">Save a backup</button><button type="button" id="bkLoad">Restore</button></div><p id="bkMsg" role="status" style="margin-top:8px"></p><p style="margin-top:8px;font-size:13px">App version 31 Dec 2026, 17:18. Updates itself when online.</p><input id="bkFile" type="file" hidden></section>
+<section id="bk"><h2 style="margin:28px 0 6px">Backup</h2><p>Your record is only on this phone. Save a copy somewhere else, like Drive.</p><div class="row" style="margin-top:12px"><button type="button" id="bkSave" class="main">Save a backup</button><button type="button" id="bkLoad">Restore</button></div><p id="bkMsg" role="status" style="margin-top:8px"></p><p style="margin-top:8px;font-size:13px">App version 31 Dec 2026, 22:03. Updates itself when online.</p><input id="bkFile" type="file" hidden></section>
 </dialog>
 <dialog id="daysheet" class="sheet full" aria-labelledby="dayT"><div class="head bar2"><button type="button" class="back">← Back</button><h2 id="dayT" style="margin:0">Today's money</h2></div>
 <div class="figs"><div><span>For today</span><b class="num" id="dHad"></b></div><div><span>Spent</span><b class="num" id="dSpent"></b></div><div id="dLeftW"><span id="dLeftT">Left</span><b class="num" id="dLeft"></b></div></div>
@@ -254,12 +254,14 @@ function calc(c,spends,now,adds=[]){
   const tod=phase=='on'?sum(spends.filter(x=>x.date==now)):0, all=sum(spends), before=all-tod;
   const allow=phase=='on'?p.daily:0, start=due+extra+moved-before, over=Math.max(0,tod-allow);
   const pot=p.spendable+moved, remaining=pot-all;
-  const o={...p,dayAt,added:sum(adds),total:c.total+sum(adds),phase,past,elapsed,tod,all,left:Math.max(0,allow-tod),over,reserve:r2(start-over),bufferLeft:r2(p.buffer-moved),pot,remaining,daysLeft:phase=='after'?0:p.days-past,runout:null,early:0};
+  const o={...p,dayAt,added:sum(adds),total:c.total+sum(adds),phase,past,elapsed,tod,all,left:Math.max(0,allow-tod),over,reserve:r2(start-over),bufferLeft:r2(p.buffer-moved),pot,remaining,daysLeft:phase=='after'?0:p.days-past,broke:0,runout:null,early:0};
   o.fromReserve=Math.min(over,Math.max(0,start));o.fromMain=over-o.fromReserve;
   o.eaten=r2(Math.max(0,-remaining));o.bufUsed=r2(moved+o.eaten);o.bufNow=r2(o.bufferLeft-o.eaten);o.fromBuffer=Math.min(over,o.eaten);
   if(phase=='on'){
-    if(elapsed>=3&&all>0&&o.reserve<0){const rate=Math.max(all/elapsed,past?before/past:0);
-      const last=n+Math.max(0,Math.floor(remaining/rate+1e-6)); if(last<e){o.runout=iso(last);o.early=e-last}}
+    // Days until broke at the real pace. The first two days are too few to judge, so they use the planned daily amount.
+    const paced=elapsed>=3&&all>0,rate=paced?Math.max(all/elapsed,past?before/past:0):p.daily;
+    o.broke=rate>0?Math.max(0,Math.floor(remaining/rate+1e-6)):0;
+    if(paced&&o.reserve<0){const last=n+o.broke; if(last<e){o.runout=iso(last);o.early=e-last}}
   }
   return o}
 // Each day so far: "gold" stayed within the daily amount, "ok" was covered by reserve, "bad" cut into main money.
@@ -280,8 +282,6 @@ function wayBack(o,n){
   const zero=Math.ceil(need/o.daily-1e-6);if(zero>avail)return{stuck:true};
   n=Math.min(avail,Math.max(zero,n||Math.max(3,zero+1)));
   return{zero,n,min:zero,max:avail,each:Math.max(0,o.daily-need/n),fresh}}
-// Money left as days at the daily amount, in quarters, rounded down like the reserve.
-function moneyDays(o){return o.daily>0?Math.max(0,Math.floor(o.remaining/o.daily*4+.001)/4):0}
 /*END*/
 {
 const $=id=>document.getElementById(id);
@@ -321,7 +321,7 @@ function render(){
   const c=cycle(),list=mine(),now=today(),o=calc(c,list,now,added());
   drawBattery(o,c);const k=drawStreak(c,o,list);
   $('leftNote').textContent=o.phase=='before'?`${rs(o.daily)} a day for ${plural(o.days)}, until ${nice(c.end)}`:o.phase=='after'?`${rs(o.remaining)}, not counting the buffer`:o.over>.004?`${rs(o.over)} over today's ${rs(o.daily)}: ${[o.fromReserve>.004?rs(o.fromReserve)+' from your reserve':'',o.fromMain>.004?rs(o.fromMain)+(o.fromBuffer>.5?` from your main money and buffer (${rs(o.fromBuffer)} is buffer)`:' from your main money'):''].filter(Boolean).join(' and ')}.`:`${rs(o.left)} left of ${rs(o.daily)}. Whatever is left moves to your reserve tonight.`;
-  drawBadge(o);const md=moneyDays(o);$('mleft').hidden=o.phase=='after';$('mdays').textContent=md;$('mdays').style.fontSize=String(md).length>4?'23px':'';$('mdaysT').textContent=md==1?'day of money':'days of money';$('days').textContent=o.daysLeft;$('daysT').textContent=o.daysLeft==1?'day left':'days left';
+  drawBadge(o);$('mleft').hidden=o.phase=='after';$('mdays').textContent=o.broke>99?'99+':o.broke;$('mdaysT').textContent=o.broke==1?'day till broke':'days till broke';$('days').textContent=o.daysLeft;$('daysT').textContent=o.daysLeft==1?'day left':'days left';
   $('alarm').hidden=o.bufUsed<.5;$('alarmN').textContent=`Buffer in use: ${rs(o.bufUsed)}`;$('alarmT').textContent=o.bufNow>0?`${rs(o.bufNow)} of your emergency money is left`:'Your emergency money is gone';$('bufN').textContent=rs(Math.max(0,o.bufNow));
   drawSea(o,c);
   const by={};for(const s of list)by[s.date]=(by[s.date]||0)+s.amt;
