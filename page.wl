@@ -1,6 +1,6 @@
 WL1
-29978913
-MEYCIQCg+9df2yL93Ihe6nlzmBu60fCIegIDYtO6E+ZM0D/rFgIhAIaWzOGEoMyJNa8gfDM4DEofFJ1ETEji+YsmwNcpP7O9
+29979069
+MEUCIQDW4ljbhyXRlZdsngC3yqod02rCjtIR5NYM6rYjPMyyrwIgOO8cPsf/L8LXdiExJkVXp3qgV0MXOoVYiBJVzF5BEjM=
 <!DOCTYPE html>
 <html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; form-action 'none'; base-uri 'none'"><meta charset="utf-8">
 <title>Daily allowance</title>
@@ -40,6 +40,7 @@ MEYCIQCg+9df2yL93Ihe6nlzmBu60fCIegIDYtO6E+ZM0D/rFgIhAIaWzOGEoMyJNa8gfDM4DEofFJ1E
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f4f9);--soft:light-dark(#3b5a67,#a5c4cf);--card:light-dark(#fff,#0e3342);--line:light-dark(#a9cad6,#2b5566);--fill:light-dark(#b9dfeb,#1b4d60);--hot:light-dark(#c9145a,#ff7fae)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light][data-mode]{color-scheme:light}:root[data-mode=dark][data-mode]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 main{max-width:520px;margin:auto;padding:16px 16px 130px}
@@ -63,11 +64,12 @@ button.link{border:0;background:none;text-decoration:underline;text-underline-of
 label{display:block;font-size:14px;font-weight:500}label input,label select{margin-top:4px;font-size:16px;font-weight:400}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .err{color:var(--hot);font-weight:500}
+#dark{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;margin-bottom:18px;padding:8px 14px;border:0;border-radius:14px;font-weight:500;text-align:left}#dark i{flex:none;width:50px;height:30px;border-radius:15px;background:var(--soft);padding:3px;transition:background .2s}#dark i::after{content:"";display:block;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}#dark[aria-checked=true] i{background:#2f9a45}#dark[aria-checked=true] i::after{transform:translateX(20px)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><main>
+</style><script>try{const m=localStorage.getItem('mode');if(m=='dark'||m=='light')document.documentElement.dataset.mode=m}catch{}</script></head><body><main>
 
-<div class="row" style="justify-content:space-between;margin-bottom:18px"><h1>Daily allowance</h1><button type="button" id="streak" hidden></button><div class="row" id="acts" style="gap:8px" hidden><button id="mOpen" aria-label="Add money" title="Add money">+<span aria-hidden="true">💵</span></button><button id="calB" aria-label="Calendar and record" title="Calendar and record"><span aria-hidden="true">📅</span></button><button id="pOpen" aria-label="Plan and buffer" title="Plan and buffer"><span aria-hidden="true">⚙️</span></button></div></div>
+<div class="row" style="justify-content:space-between;margin-bottom:18px"><h1>Daily allowance</h1><button type="button" id="streak" hidden></button><div class="row" id="acts" style="gap:8px" hidden><button id="mOpen" aria-label="Add money" title="Add money">+<span aria-hidden="true">💵</span></button><button id="calB" aria-label="Calendar and record" title="Calendar and record"><span aria-hidden="true">📅</span></button><button id="pOpen" aria-label="Plan, buffer and dark mode" title="Plan, buffer and dark mode"><span aria-hidden="true">⚙️</span></button></div></div>
 <p id="status" role="status">Loading your record…</p>
 
 <style>#setup{max-width:520px;display:grid;gap:16px}#total{font:500 34px "Space Grotesk",sans-serif;min-height:68px}
@@ -89,9 +91,9 @@ label{display:block;font-size:14px;font-weight:500}label input,label select{marg
 
 .big{display:flex;align-items:center;margin:8px 0 10px}#acts button{font-size:20px;min-width:52px}
 @media(max-width:480px){h1{font-size:16px;white-space:nowrap}main>.row{flex-wrap:nowrap;gap:6px}#acts{gap:4px!important;flex:none;flex-wrap:nowrap}#acts button{padding:4px 7px;min-width:44px;font-size:19px}}
-#batt{position:relative;flex:1;height:76px;padding:0 12px;margin-right:9px;border:3px solid var(--ink);border-radius:16px;background:#fff;color:#06222e;display:flex;align-items:center;gap:8px;text-align:left}
+#batt{position:relative;flex:1;height:76px;padding:0 12px;margin-right:9px;border:3px solid var(--ink);border-radius:16px;background:light-dark(#fff,#0e3342);color:var(--ink);display:flex;align-items:center;gap:8px;text-align:left}
 #batt::after{content:"";position:absolute;right:-12px;top:22px;width:8px;height:26px;border-radius:0 5px 5px 0;background:var(--ink)}
-#juice{position:absolute;left:4px;top:4px;bottom:4px;border-radius:9px;background:#5ccb6b;transition:width .9s ease-out,background .6s}
+#juice{position:absolute;left:4px;top:4px;bottom:4px;border-radius:9px;background:light-dark(#5ccb6b,#2a7d3a);transition:width .9s ease-out,background .6s}
 #sign{position:relative;font-size:22px;line-height:1}#inside{position:relative;line-height:1.15}#left{display:block;font-size:clamp(32px,10vw,42px)}#src{font-size:13px}
 #batt.plug #left{font-size:23px}#batt.main,#batt.main::after{border-color:#e5383b}#batt.main::after{background:#e5383b}
 #wire{width:34px;height:64px;flex:none;opacity:0;transform:scaleX(.2);transform-origin:right;transition:opacity .3s,transform .6s}#wire.on{opacity:1;transform:none}#wire path{fill:none;stroke:#c98a00;stroke-width:6;stroke-linecap:round}#wire .flow{stroke:#fff3c4;stroke-width:3;stroke-dasharray:3 10;animation:flow .8s linear infinite}#wire.main path{stroke:#e5383b}#wire.main .flow{stroke:#fff}
@@ -99,12 +101,12 @@ label{display:block;font-size:14px;font-weight:500}label input,label select{marg
 #badge{text-align:left;border:0;background:#ffc83d;color:#06222e;border-radius:16px;padding:8px 12px;min-height:68px;flex:none}#badge.low{background:#b3124f;color:#fff}
 #pig{font-size:22px;margin-right:6px}#badge b{font-size:21px}#resT{display:block;font-size:13px;line-height:1.25}
 .pots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:12px;margin-top:16px}.pots .num{font-size:clamp(19px,5.4vw,26px)}
-#mleft{left:12px;width:76px;padding-inline:6px!important}#dleft{right:12px}#mleft,#dleft{position:absolute;top:12px;z-index:1;text-align:center;line-height:1.1;font-size:13px;background:#fff;color:#06222e;border-radius:14px;padding:8px 12px;min-width:62px}#mleft b,#dleft b{display:block;font-size:28px}
-#sea{position:relative;border-radius:18px;overflow:hidden;margin:16px 0;background:#cdeffb;color:#06222e;transition:background .6s}#sea.low{background:#ffd9e5}
-#pic{display:block;width:100%;height:190px;cursor:default}#sea.low #pic{cursor:pointer}.tide{transition:transform .9s ease-out}.wave{fill:#2e9ccb;transition:fill .6s;animation:drift 7s linear infinite}#sea.low #over{opacity:0}#sea.low .wave{fill:#b3124f}
+#mleft{left:12px;width:76px;padding-inline:6px!important}#dleft{right:12px}#mleft,#dleft{position:absolute;top:12px;z-index:1;text-align:center;line-height:1.1;font-size:13px;background:light-dark(#fff,#16455a);color:var(--ink);border-radius:14px;padding:8px 12px;min-width:62px}#mleft b,#dleft b{display:block;font-size:28px}
+#sea{position:relative;border-radius:18px;overflow:hidden;margin:16px 0;background:light-dark(#cdeffb,#0a2f40);color:var(--ink);transition:background .6s}#sea.low{background:light-dark(#ffd9e5,#3d1024)}#balloons{stroke:light-dark(#06222e,#a5c4cf)}
+#pic{display:block;width:100%;height:190px;cursor:default}#sea.low #pic{cursor:pointer}.tide{transition:transform .9s ease-out}.wave{fill:light-dark(#2e9ccb,#17607f);transition:fill .6s;animation:drift 7s linear infinite}#sea.low #over{opacity:0}#sea.low .wave{fill:light-dark(#b3124f,#8f0f40)}
 #buddy{transition:transform 1.1s cubic-bezier(.4,1.5,.5,1)}#bob{animation:bob 3.2s ease-in-out infinite}
 @keyframes drift{to{transform:translateX(-90px)}}@keyframes bob{50%{transform:translateY(5px)}}
-#say{background:#2e9ccb;color:#06222e;padding:2px 16px 16px;transition:background .6s}#sea.low #say{background:#b3124f;color:#fff}#say .num{font-size:28px}#say p+p{margin-top:4px}
+#say{background:light-dark(#2e9ccb,#17607f);color:var(--ink);padding:2px 16px 16px;transition:background .6s}#sea.low #say{background:light-dark(#b3124f,#8f0f40);color:#fff}#say .num{font-size:28px}#say p+p{margin-top:4px}
 #say button{color:inherit;padding-left:0}#slow{border-top:1px solid;padding-top:10px;margin-top:6px}#slow button{border:1px solid;background:none;width:46px;padding:0;font-size:20px}
 .card{background:var(--card);border-radius:16px;padding:16px;align-self:start}#log,#pform{display:grid;gap:12px}#pform{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{background:var(--fill);border-color:transparent;border-radius:23px;padding:8px 15px;overflow-wrap:anywhere;text-align:left}.chips.editing button{background:none;border:1px dashed var(--ink)}
@@ -167,7 +169,7 @@ label{display:block;font-size:14px;font-weight:500}label input,label select{marg
 <div class="row" style="margin-top:14px"><button id="copy">Copy my record</button><span id="copied" role="status"></span></div>
 <textarea id="copyText" hidden readonly aria-label="Your record as text" style="width:100%;height:160px;font:14px monospace;margin-top:10px"></textarea></section>
 </dialog>
-<dialog id="plansheet" class="sheet" aria-labelledby="planT"><div class="head bar2"><button type="button" class="back">← Back</button><h2 id="planT" style="margin:0">Plan and buffer</h2></div><small>Total money</small><p class="num" id="tot" style="font-size:44px"></p>
+<dialog id="plansheet" class="sheet" aria-labelledby="planT"><div class="head bar2"><button type="button" class="back">← Back</button><h2 id="planT" style="margin:0">Plan and buffer</h2></div><button type="button" id="dark" role="switch" aria-checked="false">Dark mode<i aria-hidden="true"></i></button><small>Total money</small><p class="num" id="tot" style="font-size:44px"></p>
 <div id="split" aria-hidden="true"><i id="sSpent"></i><i id="sLeft"></i><i id="sBuf"></i></div>
 <p class="key" style="margin-top:8px"><span><i style="background:var(--soft)"></i>Spent <b id="kSpent"></b></span><span><i style="background:#5ccb6b"></i>To spend <b id="kLeft"></b></span><span><i style="background:#ffc83d"></i>Buffer <b id="kBuf"></b></span></p>
 <h2 style="margin:24px 0 0">Money in</h2><div id="moneyIn" class="list"></div><div class="line" style="min-height:54px"><span style="flex:1" id="startT"></span><b id="startN" style="font-weight:500"></b></div>
@@ -175,7 +177,7 @@ label{display:block;font-size:14px;font-weight:500}label input,label select{marg
 <form id="move" class="row" style="margin-top:10px" novalidate><input id="mv" type="number" inputmode="decimal" min="0" step="any" placeholder="₹" aria-label="Amount to move" style="width:110px"><button>Use buffer</button><button type="button" id="putBack">Put back</button></form>
 <p class="err" id="mvErr" role="alert"></p>
 <div class="row" style="margin-top:18px"><button id="fresh">Start a new month</button><label for="pick" id="pickL" hidden>Show plan<select id="pick"></select></label></div>
-<section id="bk"><h2 style="margin:28px 0 6px">Backup</h2><p>Your record is only on this phone. Save a copy somewhere else, like Drive.</p><div class="row" style="margin-top:12px"><button type="button" id="bkSave" class="main">Save a backup</button><button type="button" id="bkLoad">Restore</button></div><p id="bkMsg" role="status" style="margin-top:8px"></p><p style="margin-top:8px;font-size:13px">App version 31 Dec 2026, 22:03. Updates itself when online.</p><input id="bkFile" type="file" hidden></section>
+<section id="bk"><h2 style="margin:28px 0 6px">Backup</h2><p>Your record is only on this phone. Save a copy somewhere else, like Drive.</p><div class="row" style="margin-top:12px"><button type="button" id="bkSave" class="main">Save a backup</button><button type="button" id="bkLoad">Restore</button></div><p id="bkMsg" role="status" style="margin-top:8px"></p><p style="margin-top:8px;font-size:13px">App version 01 Jan 2027, 00:39. Updates itself when online.</p><input id="bkFile" type="file" hidden></section>
 </dialog>
 <dialog id="daysheet" class="sheet full" aria-labelledby="dayT"><div class="head bar2"><button type="button" class="back">← Back</button><h2 id="dayT" style="margin:0">Today's money</h2></div>
 <div class="figs"><div><span>For today</span><b class="num" id="dHad"></b></div><div><span>Spent</span><b class="num" id="dSpent"></b></div><div id="dLeftW"><span id="dLeftT">Left</span><b class="num" id="dLeft"></b></div></div>
@@ -344,7 +346,7 @@ function drawBattery(o,c){
   const amt=before?o.daily:after?o.remaining:bufr?o.fromBuffer:main?o.fromMain:res?o.fromReserve:o.left,pct=before||plug?100:Math.max(0,Math.min(100,after?(o.pot?o.remaining/o.pot*100:0):o.daily?o.left/o.daily*100:0));
   $('leftLabel').textContent=before?'Each day, starting '+nice(c.start):after?'Left when the plan ended':bufr?'Running on emergency buffer':main?'Running on main money':res?'Running on reserve':'Left to spend today';
   $('left').textContent=whole(plug?Math.round(amt):amt);$('src').textContent=bufr?'from buffer':main?'from main':res?'from reserve':'';$('sign').textContent=bufr?'🚨':main?'⚠️':res?'⚡':'';$('sign').hidden=!plug;
-  $('batt').className=main?'plug main':res?'plug':'';$('juice').style.width=`calc((100% - 8px)*${pct/100})`;$('juice').style.background=main?'#ffc2d4':res?'#ffe39a':pct>50?'#5ccb6b':pct>20?'#ffc83d':'#ff6b6b';
+  $('batt').className=main?'plug main':res?'plug':'';$('juice').style.width=`calc((100% - 8px)*${pct/100})`;$('juice').style.background=main?'light-dark(#ffc2d4,#7a1240)':res?'light-dark(#ffe39a,#7a5600)':pct>50?'light-dark(#5ccb6b,#2a7d3a)':pct>20?'light-dark(#ffc83d,#7d5a00)':'light-dark(#ff6b6b,#a3262b)';
   $('wire').setAttribute('class',main?'on main':res?'on':'');$('pig').textContent=bufr?'🛟':main?'🏦':'🐷';
   $('batt').setAttribute('aria-label',`${$('leftLabel').textContent}: ${whole(plug?Math.round(amt):amt)} ${$('src').textContent}. Tap to see what you spent.`)}
 
@@ -496,6 +498,13 @@ $('copy').onclick=async()=>{const c=cycle(),o=calc(c,mine(),today(),added());con
   const t=[`Plan,${c.start} to ${c.end}`,`Total,${o.total}`,`Buffer left,${o.bufferLeft}`,`Reserve,${o.reserve}`,`Spent,${r2(o.all)}`,'','Date,Type,Amount,Note',...[...mine(),...added().map(a=>({...a,plus:1}))].sort((a,b)=>a.date.localeCompare(b.date)||a.at-b.at).map(s=>`${s.date},${s.plus?'Added':'Spent'},${s.amt},${q(s.note)}`)].join('\n');
   try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied'}catch{$('copyText').value=t;$('copyText').hidden=false;$('copyText').select();$('copied').textContent='Select the text below and copy it'}};
 
+// Dark mode: follows the device until he picks one. Kept with the record; the browser copy only avoids a flash on opening.
+const root=document.documentElement,night=matchMedia('(prefers-color-scheme:dark)'),isDark=()=>(root.dataset.mode||root.dataset.theme||(night.matches?'dark':'light'))=='dark';
+const drawMode=()=>$('dark').setAttribute('aria-checked',isDark());
+function setMode(m){if(m=='dark'||m=='light')root.dataset.mode=m;else delete root.dataset.mode;try{m?localStorage.setItem('mode',m):localStorage.removeItem('mode')}catch{}drawMode()}
+$('dark').onclick=async()=>{const was=root.dataset.mode,m=isDark()?'light':'dark';setMode(m);try{await db.doc('settings/look').set({mode:m})}catch(x){setMode(was);toast(problem(x))}};
+night.addEventListener('change',drawMode);$('pOpen').addEventListener('click',drawMode);drawMode();
+
 function newDay(){if(shownDay!=today()){shownDay=today();render()}}
 setInterval(newDay,30000);document.addEventListener('visibilitychange',newDay);
 (async()=>{
@@ -504,7 +513,7 @@ setInterval(newDay,30000);document.addEventListener('visibilitychange',newDay);
   if(!db){clearTimeout(slow);status('Your record can only be opened in Claude while you are signed in.');return}
   const fail=()=>{clearTimeout(slow);status('Lost the connection to your record. Close this page and open it again.')};
   const watch=(name,got)=>db.collection(name).onSnapshot(s=>{if(s.empty&&s.metadata.fromCache)return;got(s.docs.map(d=>({...d.data(),id:d.id})));if(gotC&&gotS&&gotA)clearTimeout(slow);render()},fail);
-  watch('cycles',a=>{cycles=a.sort((x,y)=>y.created-x.created);gotC=true});watch('spends',a=>{spends=a;gotS=true});watch('adds',a=>{adds=a;gotA=true});watch('settings',a=>{settings=a});watch('presets',a=>{presets=a.sort((x,y)=>x.at-y.at);if(!a.length)pMode=false});
+  watch('cycles',a=>{cycles=a.sort((x,y)=>y.created-x.created);gotC=true});watch('spends',a=>{spends=a;gotS=true});watch('adds',a=>{adds=a;gotA=true});watch('settings',a=>{settings=a;const l=a.find(s=>s.id=='look');if(l)setMode(l.mode)});watch('presets',a=>{presets=a.sort((x,y)=>x.at-y.at);if(!a.length)pMode=false});
 })();
 }
 </script>
